@@ -47,6 +47,11 @@ h2{font-size:clamp(38px,8vw,72px);font-weight:300;margin:0 0 30px}
 .play{flex:none;width:50px;height:50px;border-radius:50%;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-size:16px;cursor:pointer}
 .track b{display:block;font-weight:500;font-size:20px;line-height:1.25}
 .track small{opacity:.7}
+a.track{text-decoration:none;color:inherit;transition:background .15s}
+a.track:hover,a.track:focus-visible{background:var(--ink);color:var(--bg)}
+a.track:hover .play,a.track:focus-visible .play{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.track .go{margin-left:auto;font-size:24px;font-weight:300;flex:none}
+.track b{overflow-wrap:anywhere}
 .track[data-on="true"]{background:var(--ink);color:var(--bg)}
 .track[data-on="true"] .play{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 .eq{margin-left:auto;display:flex;gap:3px;align-items:flex-end;height:26px}
@@ -103,10 +108,10 @@ footer{text-align:center;font-size:14px;margin-top:48px;opacity:.8}
 <main class="wrap">
   <section id="music">
     <h2 class="d">Music</h2>
-    <div class="track" data-on="false"><button class="play" aria-label="Nghe thử">▶</button><div><b>Tên bài hát mới nhất</b><small>Single · 2026</small></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
-    <div class="track" data-on="false"><button class="play" aria-label="Nghe thử">▶</button><div><b>Tên bài hát thứ hai</b><small>Single · 2025</small></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
-    <div class="track" data-on="false"><button class="play" aria-label="Nghe thử">▶</button><div><b>Tên bài hát thứ ba</b><small>Live session</small></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
-    <p>Muốn nghe nhạc thật, mở SoundCloud hoặc YouTube Music ở mục bên dưới.</p>
+    <!-- TRACKS:START -->
+    <p>Bài hát mới nhất sẽ tự hiện ở đây.</p>
+    <!-- TRACKS:END -->
+    <p>Xem tất cả bài hát trên <a href="https://www.youtube.com/@howdafxk" target="_blank" rel="noopener">YouTube</a>, <a href="https://music.youtube.com/@howdafxk" target="_blank" rel="noopener">YouTube Music</a> hoặc <a href="https://soundcloud.com/howdafxk-hiddengang" target="_blank" rel="noopener">SoundCloud</a>.</p>
   </section>
 
   <section id="links">
@@ -140,13 +145,6 @@ footer{text-align:center;font-size:14px;margin-top:48px;opacity:.8}
 </div>
 
 <script>
-document.querySelectorAll('.track').forEach(function(t){
-  t.querySelector('.play').addEventListener('click',function(){
-    var on=t.dataset.on==='true';
-    document.querySelectorAll('.track').forEach(function(o){o.dataset.on='false';o.querySelector('.play').textContent='▶';});
-    if(!on){t.dataset.on='true';this.textContent='❚❚';}
-  });
-});
 document.getElementById('go').addEventListener('click',function(){
   var v=document.getElementById('em').value.trim(),m=document.getElementById('ok');
   m.textContent=/^\S+@\S+\.\S+$/.test(v)?'Đã nhận! (bản mẫu chưa lưu email thật)':'Email chưa đúng, bạn kiểm tra lại nhé.';
