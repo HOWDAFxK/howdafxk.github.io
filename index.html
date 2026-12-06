@@ -141,10 +141,15 @@ footer{text-align:center;font-size:14px;margin-top:48px;opacity:.8}
       <p>Mời biểu diễn, hợp tác, báo chí:</p>
       <a class="mail d" href="mailto:howdafxk@gmail.com">howdafxk@gmail.com</a>
       <p>Để lại email để nhận tin khi band ra nhạc mới.</p>
-      <div class="form">
-        <input id="em" type="email" placeholder="Email của bạn" aria-label="Email của bạn">
-        <button class="btn" id="go" type="button">Đăng ký</button>
-      </div>
+      <form class="form" id="signup-form">
+        <input id="em" name="email" type="email" placeholder="Email của bạn" aria-label="Email của bạn" autocomplete="email" maxlength="254" required>
+        <button class="btn" id="go" type="submit">Đăng ký</button>
+        <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;">
+      </form>
+      <label for="consent" style="display:block;margin-top:.75rem;font-size:.9rem;">
+        <input id="consent" name="consent" type="checkbox" required>
+        Tôi đồng ý để HOWDAFxK lưu email của tôi nhằm gửi thông tin cập nhật.
+      </label>
       <p id="ok" role="status"></p>
     </section>
     <footer>© 2026 <img class="fw" alt="HOWDAFxK™"></footer>
@@ -152,9 +157,27 @@ footer{text-align:center;font-size:14px;margin-top:48px;opacity:.8}
 </div>
 
 <script>
-document.getElementById('go').addEventListener('click',function(){
-  var v=document.getElementById('em').value.trim(),m=document.getElementById('ok');
-  m.textContent=/^\S+@\S+\.\S+$/.test(v)?'Đã nhận! (bản mẫu chưa lưu email thật)':'Email chưa đúng, bạn kiểm tra lại nhé.';
+var signupForm=document.getElementById('signup-form');
+signupForm.addEventListener('submit',async function(event){
+  event.preventDefault();
+  var message=document.getElementById('ok'),button=document.getElementById('go');
+  if(!signupForm.reportValidity())return;
+  button.disabled=true;message.textContent='Đang lưu email…';
+  try{
+    var response=await fetch('https://howdafxk-signup-api.kirakazuno.workers.dev/signup',{
+      method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',
+      body:JSON.stringify({
+        email:document.getElementById('em').value.trim(),
+        consent:document.getElementById('consent').checked,
+        website:signupForm.elements.website.value
+      })
+    });
+    var result=await response.json();
+    if(!response.ok)throw new Error(result.error||'Không thể đăng ký lúc này.');
+    message.textContent=result.duplicate?'Email này đã được đăng ký trước đó.':'Đăng ký thành công! Email của bạn đã được lưu.';
+    signupForm.reset();
+  }catch(error){message.textContent=error.message||'Không thể kết nối. Vui lòng thử lại sau.';}
+  finally{button.disabled=false;}
 });
 var wm=document.querySelector(".wm").src;document.querySelectorAll(".tw,.fw").forEach(function(i){i.src=wm;});
 /* Họa tiết nền: lưới chấm đen gợn sóng, đậm ở bên trái và nhạt dần sang phải */
