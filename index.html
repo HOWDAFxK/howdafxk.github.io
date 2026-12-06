@@ -44,12 +44,17 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
 section{padding:76px 0 8px}
 h2{font-size:clamp(38px,8vw,72px);font-weight:300;margin:0 0 30px}
 .track{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--ink);border-radius:18px;margin-bottom:12px;background:rgba(255,255,255,.85)}
-.play{flex:none;width:50px;height:50px;border-radius:50%;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-size:16px;cursor:pointer}
+.play{position:relative;isolation:isolate;flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:0;line-height:0;background:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.play::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;animation:spin 5s linear infinite;background:repeating-radial-gradient(circle,transparent 0 3px,rgba(255,255,255,.2) 3px 4px),conic-gradient(#000 0 90deg,#4d4d4d 125deg,#000 160deg 270deg,#4d4d4d 305deg,#000 340deg)}
+.play::after{content:"";width:0;height:0;margin-left:4px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+@keyframes spin{to{transform:rotate(360deg)}}
+.track>div{min-width:0;flex:1}
 .track b{display:block;font-weight:500;font-size:20px;line-height:1.25}
 .track small{opacity:.7}
 a.track{text-decoration:none;color:inherit;transition:background .15s}
 a.track:hover,a.track:focus-visible{background:var(--ink);color:var(--bg)}
-a.track:hover .play,a.track:focus-visible .play{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+a.track:hover .play,a.track:focus-visible .play{box-shadow:0 0 0 2px var(--bg)}
+a.track:hover .play::before,a.track:focus-visible .play::before{animation-duration:1.4s}
 .track .go{margin-left:auto;font-size:24px;font-weight:300;flex:none}
 .track b{overflow-wrap:anywhere}
 .track[data-on="true"]{background:var(--ink);color:var(--bg)}
@@ -109,9 +114,7 @@ footer{text-align:center;font-size:14px;margin-top:48px;opacity:.8}
   <section id="music">
     <h2 class="d">Music</h2>
     <!-- TRACKS:START -->
-    <a class="track" href="https://www.youtube.com/watch?v=bB6WlD2zwYo" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><div><b>@_MODEL - Maybe_ft._Tarou_//_prod._JOZUA_(Official_Audio)</b><small>Tháng 3, 2026</small></div><span class="go" aria-hidden="true">↗</span></a>
-    <a class="track" href="https://www.youtube.com/watch?v=V_IcdLOS9MQ" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><div><b>no ideas. // PearD, Maybe - prod. 19Mn (Vizualizer Official)</b><small>Tháng 12, 2025</small></div><span class="go" aria-hidden="true">↗</span></a>
-    <a class="track" href="https://www.youtube.com/watch?v=PH2wh2KfKbg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><div><b>Kẹp Hai // prod. Lu1s</b><small>Tháng 6, 2025</small></div><span class="go" aria-hidden="true">↗</span></a>
+    <p>Bài hát mới nhất sẽ tự hiện ở đây.</p>
     <!-- TRACKS:END -->
     <p>Xem tất cả bài hát trên <a href="https://www.youtube.com/@howdafxk" target="_blank" rel="noopener">YouTube</a>, <a href="https://music.youtube.com/@howdafxk" target="_blank" rel="noopener">YouTube Music</a> hoặc <a href="https://soundcloud.com/howdafxk-hiddengang" target="_blank" rel="noopener">SoundCloud</a>.</p>
   </section>
